@@ -14,12 +14,22 @@ const steps = [
   { n: '02', t: 'Options',    d: 'What will work, what will not, and what each path costs — including doing nothing.' },
   { n: '03', t: 'Plan',       d: 'A written plan and price. You take it away and decide in your own time.' },
 ];
+
+// Shown in the FAQ section and published as FAQPage structured data.
+const faqs = [
+  { q: 'Where is The Better Face?', a: 'We are inside Vivere Hotel Alabang, 5102 Bridgeway Ave, Filinvest City, Muntinlupa.' },
+  { q: 'What are your opening hours?', a: 'We are open every day, 10:00 AM to 7:00 PM.' },
+  { q: 'Is the consultation free?', a: 'Yes. It takes about 45 minutes and you are not committed to any treatment.' },
+  { q: 'How do I book?', a: `Book online, call ${site.phoneDisplay} or message us on Messenger. Our team will confirm your slot.` },
+  { q: 'Do you have parking?', a: 'Yes, parking is available at Vivere Hotel.' },
+];
 ---
 <Base
   title={`Book a Consultation in ${site.locationLabel} | ${site.name}`}
   description={`Book a skin, hair or wellness consultation at ${site.name}, Vivere Hotel Alabang, Muntinlupa. Call ${site.phoneDisplay}, message us on Messenger or send an enquiry.`}
   path="/contact/"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Book a consultation', path: '/contact/' }]}
+  faqs={faqs}
 >
   <!-- ══════════════ HERO + FORM ══════════════ -->
   <section class="chero">
@@ -48,7 +58,7 @@ const steps = [
       <div class="fcard" id="enquiry" data-reveal data-reveal-delay="1">
         <span class="eyebrow">Enquiry</span>
         <h2 class="fcard__h">Send us a message</h2>
-        <p class="small fcard__p">We reply within one working day, during opening hours.</p>
+        <p class="small fcard__p">We reply within one working day.</p>
         <LeadForm source="contact" treatments={labels} />
       </div>
     </div>
@@ -71,9 +81,10 @@ const steps = [
             <span class="nap__k">Address</span>
             <address class="nap__addr">
               {site.address.street}<br />
-              {site.address.locality}, {site.address.region} {site.address.postalCode}
+              {site.address.district}, {site.address.locality}<br />
+              {site.address.region} {site.address.postalCode}
             </address>
-            <a href={site.mapUrl} class="nap__link" rel="noopener">Get directions<i aria-hidden="true">→</i></a>
+            <a href={site.directionsUrl} class="nap__link" target="_blank" rel="noopener">Get directions<i aria-hidden="true">→</i></a>
           </div>
           <div class="nap__col">
             <span class="nap__k">Hours</span>
@@ -84,10 +95,8 @@ const steps = [
           </div>
         </div>
 
-        {/* TODO — add parking, access and the nearest landmark here as a
-            <p class="visit__note"> once confirmed. They are the two things people
-            call to ask. (Kept out of the page until then: a visible "TODO" on
-            the live site reads as unfinished.) */}
+        <iframe class="visit__map" src={site.mapEmbedUrl} title="Map to The Better Face, Vivere Hotel Alabang"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 
         <a href="#enquiry" class="btn btn--light visit__btn" data-ev="book_click" data-loc="contact_visit">Send an enquiry</a>
       </div>
@@ -118,8 +127,21 @@ const steps = [
       </div>
       <p class="disclaimer steps__d">
         All treatments require a consultation. Results vary between individuals.
-        Consultation fees and treatment pricing are confirmed in writing before booking.
+        Your consultation is free. Treatment pricing is confirmed in writing before you decide.
       </p>
+    </div>
+  </section>
+
+  <!-- ══════════════ FAQ ══════════════ -->
+  <section class="section--tight">
+    <div class="wrap faq">
+      <h2 class="faq__h">Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details class="faq__i">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
     </div>
   </section>
 </Base>
@@ -187,6 +209,8 @@ const steps = [
   .visit__note{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid rgba(201,166,107,.4);
     font-size:.8125rem;line-height:1.8;color:rgba(247,244,238,.72)}
   .visit__note strong{color:var(--champagne);font-weight:600}
+  .visit__map{display:block;width:100%;height:300px;margin-top:var(--s4);border:0}
+  @media (min-width:960px){ .visit__map{height:400px} }
   .visit__btn{margin-top:var(--s4)}
   .fcard{scroll-margin-top:96px}
 
@@ -202,4 +226,19 @@ const steps = [
   .step__t{margin:var(--s3) 0 .6rem;color:var(--deep-teal)}
   .step__d{font-size:.875rem;line-height:1.85;color:var(--text-muted)}
   .steps__d{margin-top:var(--s5)}
+
+  /* ---------------- FAQ (same pattern as the /lp/ pages) ---------------- */
+  .faq{max-width:46rem}
+  .faq__h{margin-bottom:var(--s3)}
+  .faq__i{border-top:1px solid var(--line)}
+  .faq__i:last-of-type{border-bottom:1px solid var(--line)}
+  .faq__i summary{
+    cursor:pointer;list-style:none;padding:var(--s3) 2rem var(--s3) 0;position:relative;
+    font-weight:600;font-size:.9375rem;color:var(--deep-teal)
+  }
+  .faq__i summary::-webkit-details-marker{display:none}
+  .faq__i summary::after{content:'+';position:absolute;right:.2rem;top:50%;transform:translateY(-50%);
+    font-size:1.2rem;color:var(--champagne);line-height:1}
+  .faq__i[open] summary::after{content:'–'}
+  .faq__i p{padding-bottom:var(--s3);font-size:.875rem;line-height:1.8;color:var(--text-muted)}
 </style>

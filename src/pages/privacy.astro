@@ -12,7 +12,7 @@ import { site } from '../site.config';
   <h2>Who we are</h2>
   <p>
     {site.legalName} ("we", "us", "The Better Face") operates {site.url} and the clinic at
-    {site.address.street}, {site.address.locality}. We are the <strong>personal information
+    {site.address.street}, {site.address.district}, {site.address.locality}, {site.address.region} {site.address.postalCode}, Philippines. We are the <strong>personal information
     controller</strong> for the data described in this policy, which we handle under the
     Philippine Data Privacy Act of 2012 (RA 10173), its Implementing Rules, and the issuances
     of the National Privacy Commission (NPC).
@@ -167,6 +167,6 @@ import { site } from '../site.config';
   <h2>Contact us</h2>
   <p>
     Questions about this policy or your information: <a href={`mailto:${site.email}`}>{site.email}</a>,
-    {site.phoneDisplay}, or {site.legalName}, {site.address.street}, {site.address.locality}.
+    {site.phoneDisplay}, or {site.legalName}, {site.address.street}, {site.address.district}, {site.address.locality}, {site.address.region} {site.address.postalCode}, Philippines.
   </p>
 </Legal>
