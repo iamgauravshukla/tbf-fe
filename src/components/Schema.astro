@@ -19,8 +19,10 @@ interface Props {
   image?: string;
   breadcrumbs?: { name: string; path: string }[];
   article?: { title: string; description: string; date: Date; modified?: Date; author?: string };
+  /** Questions shown on the page — must match the visible text. */
+  faqs?: { q: string; a: string }[];
 }
-const { type = 'home', path = '/', serviceName, serviceDescription, serviceType, price, image, breadcrumbs = [], article } = Astro.props;
+const { type = 'home', path = '/', serviceName, serviceDescription, serviceType, price, image, breadcrumbs = [], article, faqs = [] } = Astro.props;
 
 const abs = (p: string) => new URL(p, site.url).href;
 const BUSINESS_ID = `${site.url}/#business`;
@@ -126,9 +128,20 @@ const crumbLd = breadcrumbs.length ? {
   })),
 } : null;
 
+const faqLd = faqs.length ? {
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  url: pageUrl,
+  inLanguage: site.language,
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question', name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+
 const graph = {
   '@context': 'https://schema.org',
-  '@graph': [business, website, serviceLd, articleLd, crumbLd].filter(Boolean),
+  '@graph': [business, website, serviceLd, articleLd, crumbLd, faqLd].filter(Boolean),
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />

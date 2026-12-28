@@ -65,7 +65,8 @@ const open = site.hours[0];
         <!-- NAP block. Must match Google Business Profile byte for byte. -->
         <address class="ftr__addr">
           {site.address.street}<br />
-          {site.address.locality}, {site.address.region} {site.address.postalCode}
+          {site.address.district}, {site.address.locality}<br />
+          {site.address.region} {site.address.postalCode}
         </address>
         <a href={site.mapUrl} class="ftr__link" rel="noopener">Get directions</a>
         <a href={`mailto:${site.email}`} class="ftr__link">{site.email}</a>

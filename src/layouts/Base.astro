@@ -14,6 +14,8 @@ interface Props {
   serviceName?: string; serviceDescription?: string; serviceType?: string; price?: number | null;
   breadcrumbs?: { name: string; path: string }[];
   article?: { title: string; description: string; date: Date; modified?: Date; author?: string };
+  /** Page FAQ — published as FAQPage structured data. */
+  faqs?: { q: string; a: string }[];
   /** Fires ViewContent (Meta) + view_item (GA4) on load — set on service/offer pages. */
   viewContent?: { name: string; category?: string; id?: string };
 }
@@ -30,7 +32,7 @@ const isArticle = p.schemaType === 'article' && !!p.article;
           modified={isArticle ? p.article!.modified : undefined} />
     <Schema type={p.schemaType} path={p.path} serviceName={p.serviceName} serviceDescription={p.serviceDescription}
             serviceType={p.serviceType} price={p.price} image={p.ogImage}
-            breadcrumbs={p.breadcrumbs} article={p.article} />
+            breadcrumbs={p.breadcrumbs} article={p.article} faqs={p.faqs} />
     {p.viewContent && <meta name="tbf:view-content" content={JSON.stringify(p.viewContent)} />}
     <Analytics />
   </head>

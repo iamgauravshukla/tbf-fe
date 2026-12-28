@@ -36,33 +36,34 @@ export const site = {
   phoneE164: "+639277708969",
   whatsapp: "639277708969",                   // digits only, no + or spaces
   messenger: "TheBetterFace",                  // Facebook Page username → m.me/<this>
-  email: "hello@thebetterface.com",           // TODO confirm business email
+  email: "thebetterface.ph@gmail.com",
   address: {
     street: "5102 Bridgeway Ave, Vivere Hotel Alabang",
+    district: "Filinvest City",               // shown on the site; not part of the schema street line
     locality: "Muntinlupa City",
     region: "Metro Manila",
-    // Left empty on purpose: fill with the postal code Google Business Profile
-    // assigns to the map pin, so the website and GBP stay byte-identical.
-    // While empty, the footer/contact and the schema address just omit it.
-    postalCode: "",
+    postalCode: "1781",
     country: "PH",
   },
   // Short form of the address above for titles and descriptions — the place
   // people actually search for ("skin clinic Alabang").
   locationLabel: "Alabang, Muntinlupa",
-  geo: { lat: 0, lng: 0 },                    // TODO from Google Business Profile
-  // Directions link: searches the name *and* street, so it lands on this clinic
-  // rather than any business called "The Better Face". Replace with the Google
-  // Business Profile share link (maps.app.goo.gl/…) when available — only a
-  // real place link is published as schema `hasMap` (see hasMapPlace below).
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Better+Face%2C+5102+Bridgeway+Ave%2C+Vivere+Hotel+Alabang%2C+Muntinlupa+City",
+  geo: { lat: 14.4199724, lng: 121.0393331 } as { lat: number; lng: number },
+  // Google Maps links. The Place ID pins them to our own Business Profile
+  // listing ("TBF - The Better Face Wellness & Aesthetic Clinic").
+  // mapUrl: the listing itself — footer link and schema `hasMap`.
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=TBF%20The%20Better%20Face&query_place_id=ChIJyYsE38Jp5IsRWENZVAtMSBQ",
+  // directionsUrl: opens route planning to the clinic — /contact/.
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=TBF%20The%20Better%20Face&destination_place_id=ChIJyYsE38Jp5IsRWENZVAtMSBQ",
+  // mapEmbedUrl: the embedded map on /contact/.
+  mapEmbedUrl: "https://maps.google.com/maps?q=TBF%20-%20The%20Better%20Face%20Wellness%20%26%20Aesthetic%20Clinic&ll=14.4199724,121.0393331&z=17&output=embed",
 
   // DOH licence / PRC registration line for the footer. Shown only once filled
   // in — a public "TODO" where a licence should be costs trust.
   registration: "",
 
   hours: [
-    { days: "Monday – Sunday", open: "10:00", close: "19:00" },
+    { days: "Every day", open: "10:00 AM", close: "7:00 PM" },
   ],
   // schema.org format — keep in sync with the human-readable list above
   hoursSpec: [
@@ -119,8 +120,8 @@ const isReal = (v: string) => v.trim() !== "" && !/TODO/i.test(v);
 // so the schema publishes them; the postcode joins once it is filled in.
 export const hasAddress = isReal(site.address.street) && isReal(site.address.locality);
 export const hasPostalCode = isReal(site.address.postalCode);
-// A real place link (GBP share / maps.app.goo.gl), not a search query.
-export const hasMapPlace = !/[?&](q|query)=/.test(site.mapUrl);
+// A link to our actual listing (Place ID or GBP share link), not a bare search.
+export const hasMapPlace = /[?&]query_place_id=/.test(site.mapUrl) || !/[?&](q|query)=/.test(site.mapUrl);
 export const hasGeo = site.geo.lat !== 0 && site.geo.lng !== 0;
 
 export const waLink = (message: string) =>
